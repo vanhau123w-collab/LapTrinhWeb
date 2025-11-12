@@ -1,0 +1,14 @@
+# Từ thông báo lỗi của bạn (Rất quan trọng)
+/gradle/wrapper/dists/
+*.bin
+
+# Maven (Dự án của bạn dùng Maven)
+/target/
+
+# Eclipse
+.settings/
+.classpath
+.project
+
+# Logs
+*.log
