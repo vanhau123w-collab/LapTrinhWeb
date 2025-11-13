@@ -5,8 +5,6 @@ import java.sql.Date;
 public class User implements Serializable {
 	
     private static final long serialVersionUID = 1L;
-
-	private int id;
 	private String email;
 	private String username; 
 	private String fullName;
@@ -20,10 +18,9 @@ public class User implements Serializable {
         super();
     }
 	
-    public User(int id, String email, String username, String fullName, String password, 
+    public User( String email, String username, String fullName, String password, 
                 String avatar, int roleid, String phone, Date createdDate) {
         super();
-        this.id = id;
         this.email = email;
         this.username = username;
         this.fullName = fullName;
@@ -33,14 +30,6 @@ public class User implements Serializable {
         this.phone = phone;
         this.createdDate = createdDate;
     }
-
-	public int getId() {
-		return id;
-	}
-
-	public void setId(int id) {
-		this.id = id;
-	}
 
 	public String getUsername() {
 		return username;
