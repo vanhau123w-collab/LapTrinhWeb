@@ -17,7 +17,6 @@ public class DBConnectionMySQL {
 	public static Connection getConnection() throws SQLException, ClassNotFoundException {
 		con = null;
 		try {
-			// Đăng ký Driver
 			DriverManager.registerDriver(new com.mysql.cj.jdbc.Driver());
 			con = DriverManager.getConnection(DB_URL, USER_NAME, PASS_WORD);
 		} catch (SQLException ex) {
@@ -28,60 +27,38 @@ public class DBConnectionMySQL {
 	}
 
 	public static void main(String[] args) {
-		
-        // 1. Khai báo các đối tượng JDBC
 		Connection conn = null;
 		PreparedStatement stmt = null;
 		ResultSet rs = null;
 
 		try {
-			// 2. Thiết lập kết nối
-            // Sửa lỗi: Gọi phương thức static getConnection() từ chính lớp này
 			conn = getConnection(); 
-            
-            // Kiểm tra kết nối
 			if (conn == null) {
 				System.out.println("Kết nối thất bại.");
-				return; // Dừng nếu không có kết nối
+				return;
 			} else {
 				System.out.println("Kết nối thành công (ok).");
 			}
-
-			// --- Thực hiện INSERT ---
 			String sqlInsert = "INSERT INTO GiaoVien VALUES(?, ?, ?)";
-			
-			// Tạo statement để insert GiaoVien
 			stmt = conn.prepareStatement(sqlInsert);
 			stmt.setInt(1, 2);
 			stmt.setString(2, "Hau");
 			stmt.setString(3, "HCM");
-			// Thực thi INSERT
 			stmt.execute();
 			System.out.println("Thực hiện INSERT thành công.");
-
-			// --- Thực hiện SELECT ---
 			String selectAll = "SELECT * FROM GiaoVien";
-            
-			// Tạo statement để select tất cả GiaoVien
 			stmt = conn.prepareStatement(selectAll);
-			
-			// Lấy dữ liệu từ bảng GiaoVien
 			rs = stmt.executeQuery();
-            
-			// Hiển thị dữ liệu
             System.out.println("\n--- Dữ liệu từ bảng GiaoVien ---");
 			while (rs.next()) {
-				// Lưu ý: Đảm bảo kiểu dữ liệu và thứ tự cột là chính xác
 				System.out.println(rs.getInt(1) + " | " + rs.getString(2) + " | " + rs.getString(3));
 			}
             System.out.println("---------------------------------");
             
 		} catch (Exception e) {
-			// Bắt tất cả các ngoại lệ (SQLException, ClassNotFoundException, v.v.)
 			e.printStackTrace();
 			System.out.println("\nLỗi khi thực hiện SQL: " + e.getMessage());
 		} finally {
-            // 3. Đóng kết nối và statement trong khối finally
 			try {
 				if (rs != null) rs.close();
 				if (stmt != null) stmt.close();

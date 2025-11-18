@@ -1,27 +1,24 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Đăng nhập</title>
+<title>Trang Đăng Nhập</title>
 </head>
 <body>
-    <h2>Đăng nhập</h2>
-    
-    <p style="color: red;">${alert}</p>
 
-    <form action="login" method="POST">
-        Tài khoản: 
-        <input type="text" name="username" /> <br/><br/>
-        
-        Mật khẩu: 
-        <input type="password" name="password" /> <br/><br/>
-        
-        Ghi nhớ tôi: 
-        <input type="checkbox" name="remember" /> <br/><br/>
-        
-        <input type="submit" value="Đăng nhập" />
-    </form>
+	<h1>TRANG ĐĂNG NHẬP</h1>
+
+	<form action="${pageContext.request.contextPath}/login" method="post">
+		Username: <input type="text" name="username" /> <br /> Password: <input
+			type="password" name="password" /> <br /> Remember me: <input
+			type="checkbox" name="remember" /> <br /> <input type="submit"
+			value="Login" />
+	</form>
+
+	<p style="color: red;">${alert}</p>
+	<a href="${pageContext.request.contextPath}/forgot-password">Quên
+		mật khẩu?</a>
 </body>
 </html>

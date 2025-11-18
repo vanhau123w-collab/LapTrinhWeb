@@ -12,4 +12,8 @@ public interface UserDao {
 	boolean checkExistUsername(String username);
 
 	boolean checkExistPhone(String phone);
+
+	User findByEmail(String email);
+
+	boolean updatePassword(String email, String newPassword);
 }
